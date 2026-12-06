@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>SUNSET ALBUM</title>
+    <script type="text/javascript">
+                var currImg = 2;
+                var totalImages = 3;
+                function prevImage() {
+                    if (currImg > 1) {
+                        currImg--;
+                        document.getElementById("albumImg").src = "../images/image" + currImg + ".jpeg";
+                    }
+                    document.getElementById("nextBtn").disabled = false;
+                    if (currImg == 1) {
+                        document.getElementById("prevBtn").disabled = true;
+                    }
+                }
+
+                function nextImage() {
+                    if (currImg < totalImages) {
+                        currImg++;
+                        document.getElementById("albumImg").src = "../images/image" + currImg + ".jpeg";
+                    }
+                    document.getElementById("prevBtn").disabled = false;
+                    if (currImg == totalImages) {
+                        document.getElementById("nextBtn").disabled = true;
+                    }
+                }
+
+               
+    </script>
+</head>
+<body>
+
+    <h2 style="text-align: center;">SUNSET ALBUM </h2>
+
+    <div style="text-align: center; margin-top: 3%;">
+
+        <button id="nextBtn" onclick="nextImage()" style="color: blue; font-weight: bold;">Next</button>
+        <button id="prevBtn" onclick="prevImage()" style="color: blue; font-weight: bold;">Prev</button>
+        <br><br>
+
+        <img id="albumImg" src="../images/image2.jpeg" alt="SUMSET ALBUM " style="width: 300px; height: 200px; object-fit: cover;" />
+    </div>
+
+</body>
+</html>
